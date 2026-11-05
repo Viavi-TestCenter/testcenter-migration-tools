@@ -43,8 +43,6 @@ Protocols in ATC 5.68 Version (18 total). The initial release covers these proto
 | Multicast & Services | IGMP, PIM, MLD, DHCPv4 Server/Client |
 | Overlay & Routing Extensions | TRILL |
 
-EmulatedDevice scale (32K native + SAG) is also supported; it is a scaling capability rather than a protocol, so it is not counted in the total above.
-
 > **Note:** Protocol coverage is limited by the availability of customer configuration samples.
 > Additional protocol support will be addressed in future releases as we receive more real customer
 > configurations for reference.
