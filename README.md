@@ -32,7 +32,7 @@ your IxNetwork configuration         Config Converter             TestCenter con
 
 ### Supported protocols
 
-Protocols in ATC 5.68 Version (18 total). The initial release covers these protocols:
+Protocols in ATC 5.68 Version (19 total). The initial release covers these protocols:
 
 | Area | Protocols |
 |---|---|
