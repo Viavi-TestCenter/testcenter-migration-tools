@@ -32,16 +32,18 @@ your IxNetwork configuration         Config Converter             TestCenter con
 
 ### Supported protocols
 
-Protocols in ATC 5.68 Version (19 total). The initial release covers these protocols:
+Protocols in ATC 5.68 Version (18 total). The initial release covers these protocols:
 
 | Area | Protocols |
 |---|---|
-| Foundation & Architecture | Interface Stack, Traffic, EmulatedDevice Scale (32K native + SAG) |
+| Foundation & Architecture | Interface Stack, Traffic |
 | Routing Protocols | OSPFv2, OSPFv3, ISIS, BGP, EVPN/VXLAN VTEP |
 | MPLS & Tunneling | LDP, RSVP-TE, GRE Tunnel, Static Route |
 | Monitoring & Timing | BFD, PTP |
 | Multicast & Services | IGMP, PIM, MLD, DHCPv4 Server/Client |
 | Overlay & Routing Extensions | TRILL |
+
+EmulatedDevice scale (32K native + SAG) is also supported; it is a scaling capability rather than a protocol, so it is not counted in the total above.
 
 > **Note:** Protocol coverage is limited by the availability of customer configuration samples.
 > Additional protocol support will be addressed in future releases as we receive more real customer
