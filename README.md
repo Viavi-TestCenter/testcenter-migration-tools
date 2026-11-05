@@ -1,0 +1,105 @@
+# TestCenter Migration Tools
+
+Tools that help you move existing test scenarios to **VIAVI TestCenter**, so you don't have to rebuild
+them by hand. This repository publishes the ready-to-run tools and their documentation. Binaries are
+distributed through [Releases](../../releases).
+
+## Tools
+
+| Tool | What it does | Status |
+|---|---|---|
+| [Config Converter](#config-converter) | Converts a test configuration from another test platform into an equivalent TestCenter configuration (`.xml`) | Available |
+
+---
+
+## Config Converter
+
+Converts a test configuration into an equivalent TestCenter `.xml` configuration that you can load
+directly, so you don't have to rebuild the scenario by hand.
+
+```
+your source configuration            Config Converter             TestCenter configuration
+ (.json, or native project  )   -->   IxN-Converter.exe   -->        (.xml)
+ (file .ixncfg / .cfg       )
+```
+
+### Supported inputs
+
+| Input | Extension | Notes |
+|---|---|---|
+| Configuration exported as JSON | `.json` | Converted directly |
+| Native project file | `.ixncfg` (also `.cfg`) | Exported to JSON automatically, then converted. Requires the source platform's client software to be installed on the same machine |
+
+### Supported protocols
+
+Protocols in ATC 5.68 Version (18 total). The initial release covers these protocols:
+
+| Area | Protocols |
+|---|---|
+| Foundation & Architecture | Interface Stack, Traffic, EmulatedDevice Scale (32K native + SAG) |
+| Routing Protocols | OSPFv2, OSPFv3, ISIS, BGP, EVPN/VXLAN VTEP |
+| MPLS & Tunneling | LDP, RSVP-TE, GRE Tunnel, Static Route |
+| Monitoring & Timing | BFD, PTP |
+| Multicast & Services | IGMP, PIM, MLD, DHCPv4 Server/Client |
+| Overlay & Routing Extensions | TRILL |
+
+> **Note:** Protocol coverage is limited by the availability of customer configuration samples.
+> Additional protocol support will be addressed in future releases as we receive more real customer
+> configurations for reference.
+
+### Requirements
+
+- **Windows.**
+- **VIAVI TestCenter installed** on the machine that runs the converter. The converter uses
+  TestCenter's own automation API to write the output.
+- For `.ixncfg` / `.cfg` input only: the source platform's client software installed (and closed) on
+  the same machine, because the converter launches it in the background to read your project file.
+  This adds a couple of minutes to the run.
+
+### Quick start
+
+1. Download `IxN-Converter.exe` and `Run_IxN-Converter.bat` from the latest
+   [Release](../../releases) and keep them **in the same folder**.
+2. Double-click `Run_IxN-Converter.bat`, or drag your configuration file onto it.
+3. If prompted, enter the path to your configuration (`.json`, `.ixncfg` or `.cfg`). Press Enter to
+   have the output named automatically next to your source file.
+4. Wait for "Done". The first run takes 20–30 seconds longer than later ones, because TestCenter's
+   automation server has to start up.
+5. Load the generated `.xml` in TestCenter, and open `Conversion Summary.html` to see anything that needs manual attention.
+
+Command-line use works the same way:
+
+```
+IxN-Converter.exe <source> <out.xml>
+```
+
+- `<source>` — your configuration (`.json`, `.ixncfg` or `.cfg`).
+- `<out.xml>` — where to write the converted TestCenter configuration.
+
+### Output
+
+Next to `<out.xml>` you get:
+
+```
+out.xml                     the converted TestCenter configuration
+Conversion Summary.html     what was converted, and any settings that need manual attention
+logs/run_log.txt            transcript of the run (include it when contacting support)
+```
+
+### Troubleshooting
+
+- **The window closes immediately when I double-click the `.exe`.** Use `Run_IxN-Converter.bat`
+  instead; it keeps the window open and prompts for the paths.
+- **"TestCenter not found" or a `StcPython` error.** TestCenter must be installed on this machine.
+- **`.ixncfg` / `.cfg` input is rejected.** The source platform's client software must be installed,
+  and it must not already be running (it allows only one instance per machine).
+
+## Support
+
+For questions, feedback, or to share configurations that did not convert as expected, contact your
+VIAVI representative or VIAVI Support.
+
+## License
+
+Copyright © VIAVI Solutions Inc. All rights reserved. The binaries in this repository are provided
+for use with VIAVI TestCenter. License terms to be confirmed before public release.
