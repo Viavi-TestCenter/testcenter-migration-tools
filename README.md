@@ -8,18 +8,18 @@ distributed through [Releases](../../releases).
 
 | Tool | What it does | Status |
 |---|---|---|
-| [Config Converter](#config-converter) | Converts a test configuration from another test platform into an equivalent TestCenter configuration (`.xml`) | Available |
+| [Config Converter](#config-converter) | Converts an Ixia IxNetwork test configuration into an equivalent TestCenter configuration (`.xml`) | Available |
 
 ---
 
 ## Config Converter
 
-Converts a test configuration into an equivalent TestCenter `.xml` configuration that you can load
-directly, so you don't have to rebuild the scenario by hand.
+Converts an Ixia **IxNetwork** test configuration into an equivalent TestCenter `.xml` configuration
+that you can load directly, so you don't have to rebuild the scenario by hand.
 
 ```
-your source configuration            Config Converter             TestCenter configuration
- (.json, or native project  )   -->   IxN-Converter.exe   -->        (.xml)
+your IxNetwork configuration         Config Converter             TestCenter configuration
+ (.json, or native project  )   -->   TC-Config-Converter.exe   -->   (.xml)
  (file .ixncfg / .cfg       )
 ```
 
@@ -27,8 +27,8 @@ your source configuration            Config Converter             TestCenter con
 
 | Input | Extension | Notes |
 |---|---|---|
-| Configuration exported as JSON | `.json` | Converted directly |
-| Native project file | `.ixncfg` (also `.cfg`) | Exported to JSON automatically, then converted. Requires the source platform's client software to be installed on the same machine |
+| IxNetwork configuration exported as JSON | `.json` | Converted directly |
+| Native IxNetwork project file | `.ixncfg` (also `.cfg`) | Exported to JSON automatically, then converted. Requires IxNetwork to be installed on the same machine |
 
 ### Supported protocols
 
@@ -52,15 +52,15 @@ Protocols in ATC 5.68 Version (18 total). The initial release covers these proto
 - **Windows.**
 - **VIAVI TestCenter installed** on the machine that runs the converter. The converter uses
   TestCenter's own automation API to write the output.
-- For `.ixncfg` / `.cfg` input only: the source platform's client software installed (and closed) on
-  the same machine, because the converter launches it in the background to read your project file.
+- For `.ixncfg` / `.cfg` input only: IxNetwork installed (and closed) on the same machine, because
+  the converter launches it in the background to read your project file.
   This adds a couple of minutes to the run.
 
 ### Quick start
 
-1. Download `IxN-Converter.exe` and `Run_IxN-Converter.bat` from the latest
+1. Download `TC-Config-Converter.exe` and `Run_TC-Config-Converter.bat` from the latest
    [Release](../../releases) and keep them **in the same folder**.
-2. Double-click `Run_IxN-Converter.bat`, or drag your configuration file onto it.
+2. Double-click `Run_TC-Config-Converter.bat`, or drag your configuration file onto it.
 3. If prompted, enter the path to your configuration (`.json`, `.ixncfg` or `.cfg`). Press Enter to
    have the output named automatically next to your source file.
 4. Wait for "Done". The first run takes 20–30 seconds longer than later ones, because TestCenter's
@@ -70,10 +70,10 @@ Protocols in ATC 5.68 Version (18 total). The initial release covers these proto
 Command-line use works the same way:
 
 ```
-IxN-Converter.exe <source> <out.xml>
+TC-Config-Converter.exe <source> <out.xml>
 ```
 
-- `<source>` — your configuration (`.json`, `.ixncfg` or `.cfg`).
+- `<source>` — your IxNetwork configuration (`.json`, `.ixncfg` or `.cfg`).
 - `<out.xml>` — where to write the converted TestCenter configuration.
 
 ### Output
@@ -88,11 +88,11 @@ logs/run_log.txt            transcript of the run (include it when contacting su
 
 ### Troubleshooting
 
-- **The window closes immediately when I double-click the `.exe`.** Use `Run_IxN-Converter.bat`
+- **The window closes immediately when I double-click the `.exe`.** Use `Run_TC-Config-Converter.bat`
   instead; it keeps the window open and prompts for the paths.
 - **"TestCenter not found" or a `StcPython` error.** TestCenter must be installed on this machine.
-- **`.ixncfg` / `.cfg` input is rejected.** The source platform's client software must be installed,
-  and it must not already be running (it allows only one instance per machine).
+- **`.ixncfg` / `.cfg` input is rejected.** IxNetwork must be installed, and it must not already be
+  running (it allows only one instance per machine).
 
 ## Support
 
@@ -103,3 +103,6 @@ VIAVI representative or VIAVI Support.
 
 Copyright © VIAVI Solutions Inc. All rights reserved. The binaries in this repository are provided
 for use with VIAVI TestCenter. License terms to be confirmed before public release.
+
+IxNetwork and Ixia are trademarks of their respective owners and are used here only to identify the
+configurations this tool reads.
