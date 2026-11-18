@@ -23,12 +23,37 @@ your IxNetwork configuration         Config Converter             TestCenter con
  (file .ixncfg / .cfg       )
 ```
 
+### Highlights
+
+- Converts ports, emulated devices, protocols and traffic in one step.
+- Accepts a native IxNetwork project file directly; no manual export needed.
+- Produces a `Conversion Summary.html` that lists every setting that was not converted or only
+  approximated, so you know exactly what to review.
+- Single executable; no Python installation required.
+
+### Release contents
+
+| File | Description |
+|---|---|
+| `TC-Config-Converter.exe` | The converter |
+| `Run_TC-Config-Converter.bat` | Launcher: prompts for the paths, accepts a dragged file, keeps the window open |
+
+Download both files from the latest [Release](../../releases) and keep them **in the same folder**.
+
+### System requirements
+
+| Item | Requirement |
+|---|---|
+| Operating system | Windows |
+| VIAVI TestCenter | Installed on the same machine (the newest installed version is used) |
+| IxNetwork | Only for `.ixncfg` / `.cfg` input: installed on the same machine, and not running. Adds a couple of minutes to the run |
+
 ### Supported inputs
 
 | Input | Extension | Notes |
 |---|---|---|
 | IxNetwork configuration exported as JSON | `.json` | Converted directly |
-| Native IxNetwork project file | `.ixncfg` (also `.cfg`) | Exported to JSON automatically, then converted. Requires IxNetwork to be installed on the same machine |
+| Native IxNetwork project file | `.ixncfg` (also `.cfg`) | Exported to JSON automatically, then converted |
 
 ### Supported protocols
 
@@ -47,27 +72,18 @@ Protocols in ATC 5.68 Version (18 total). The initial release covers these proto
 > Additional protocol support will be addressed in future releases as we receive more real customer
 > configurations for reference.
 
-### Requirements
-
-- **Windows.**
-- **VIAVI TestCenter installed** on the machine that runs the converter. The converter uses
-  TestCenter's own automation API to write the output.
-- For `.ixncfg` / `.cfg` input only: IxNetwork installed (and closed) on the same machine, because
-  the converter launches it in the background to read your project file.
-  This adds a couple of minutes to the run.
-
 ### Quick start
 
-1. Download `TC-Config-Converter.exe` and `Run_TC-Config-Converter.bat` from the latest
-   [Release](../../releases) and keep them **in the same folder**.
+1. Download `TC-Config-Converter.exe` and `Run_TC-Config-Converter.bat` and keep them in the same folder.
 2. Double-click `Run_TC-Config-Converter.bat`, or drag your configuration file onto it.
 3. If prompted, enter the path to your configuration (`.json`, `.ixncfg` or `.cfg`). Press Enter to
    have the output named automatically next to your source file.
 4. Wait for "Done". The first run takes 20–30 seconds longer than later ones, because TestCenter's
    automation server has to start up.
-5. Load the generated `.xml` in TestCenter, and open `Conversion Summary.html` to see anything that needs manual attention.
+5. Load the generated `.xml` in TestCenter, and open `Conversion Summary.html` to see anything that
+   needs manual attention.
 
-Command-line use works the same way:
+Command-line use:
 
 ```
 TC-Config-Converter.exe <source> <out.xml>
@@ -86,13 +102,39 @@ Conversion Summary.html     what was converted, and any settings that need manua
 logs/run_log.txt            transcript of the run (include it when contacting support)
 ```
 
+### Verify your download
+
+The executable is not yet code-signed, so Windows or your antivirus may warn about it. Compare the
+SHA-256 of the downloaded file with the value published in the release notes:
+
+```
+certutil -hashfile TC-Config-Converter.exe SHA256
+```
+
+### Known limitations
+
+- Only the protocols listed above are converted; settings outside them are reported in
+  `Conversion Summary.html`.
+- Settings that have no TestCenter equivalent, or can only be approximated, are listed in
+  `Conversion Summary.html` and need to be set manually.
+- The executable is not yet code-signed.
+
 ### Troubleshooting
 
 - **The window closes immediately when I double-click the `.exe`.** Use `Run_TC-Config-Converter.bat`
   instead; it keeps the window open and prompts for the paths.
-- **"TestCenter not found" or a `StcPython` error.** TestCenter must be installed on this machine.
+- **"TestCenter not found" or a `StcPython` error.** TestCenter must be installed on this
+  machine.
 - **`.ixncfg` / `.cfg` input is rejected.** IxNetwork must be installed, and it must not already be
   running (it allows only one instance per machine).
+- **Windows SmartScreen or antivirus blocks the file.** Verify the SHA-256 as described above, then
+  allow the file.
+
+### Version history
+
+| Version | Notes |
+|---|---|
+| 1.0.0 | First release |
 
 ## Support
 
