@@ -104,20 +104,11 @@ logs/run_log.txt            transcript of the run (include it when contacting su
 
 ### Verify your download
 
-The executable is not yet code-signed, so Windows or your antivirus may warn about it. Compare the
-SHA-256 of the downloaded file with the value published in the release notes:
+Compare the SHA-256 of the downloaded file with the value published in the release notes:
 
 ```
 certutil -hashfile TC-Config-Converter.exe SHA256
 ```
-
-### Known limitations
-
-- Only the protocols listed above are converted; settings outside them are reported in
-  `Conversion Summary.html`.
-- Settings that have no TestCenter equivalent, or can only be approximated, are listed in
-  `Conversion Summary.html` and need to be set manually.
-- The executable is not yet code-signed.
 
 ### Troubleshooting
 
@@ -127,8 +118,6 @@ certutil -hashfile TC-Config-Converter.exe SHA256
   machine.
 - **`.ixncfg` / `.cfg` input is rejected.** IxNetwork must be installed, and it must not already be
   running (it allows only one instance per machine).
-- **Windows SmartScreen or antivirus blocks the file.** Verify the SHA-256 as described above, then
-  allow the file.
 
 ### Version history
 
