@@ -114,7 +114,7 @@ certutil -hashfile TC-MigrateEngine.exe SHA256
 
 - **The window closes immediately when I double-click the `.exe`.** Use `Run_TC-MigrateEngine.bat`
   instead; it keeps the window open and prompts for the paths.
-- **"TestCenter not found" or a Python API import error.** TestCenter must be installed on this
+- **`ModuleNotFoundError: No module named 'StcPython'`.** TestCenter must be installed on this
   machine.
 - **`.ixncfg` / `.cfg` input is rejected.** IxNetwork must be installed, and it must not already be
   running (it allows only one instance per machine).
