@@ -125,15 +125,5 @@ certutil -hashfile TC-MigrateEngine.exe SHA256
 |---|---|
 | 1.0.0 | First release |
 
-## Support
-
-For questions, feedback, or to share configurations that did not convert as expected, contact your
-VIAVI representative or VIAVI Support.
-
-## License
-
-Copyright © VIAVI Solutions Inc. All rights reserved. The binaries in this repository are provided
-for use with VIAVI TestCenter. License terms to be confirmed before public release.
-
 IxNetwork and Ixia are trademarks of their respective owners and are used here only to identify the
 configurations this tool reads.
