@@ -8,18 +8,18 @@ distributed through [Releases](../../releases).
 
 | Tool | What it does | Status |
 |---|---|---|
-| [Config Converter](#config-converter) | Converts an Ixia IxNetwork test configuration into an equivalent TestCenter configuration (`.xml`) | Available |
+| [TestCenter MigrateEngine](#testcenter-migrateengine) | Converts an Ixia IxNetwork test configuration into an equivalent TestCenter configuration (`.xml`) | Available |
 
 ---
 
-## Config Converter
+## TestCenter MigrateEngine
 
 Converts an Ixia **IxNetwork** test configuration into an equivalent TestCenter `.xml` configuration
 that you can load directly, so you don't have to rebuild the scenario by hand.
 
 ```
-your IxNetwork configuration         Config Converter             TestCenter configuration
- (.json, or native project  )   -->   TC-Config-Converter.exe   -->   (.xml)
+your IxNetwork configuration       TestCenter MigrateEngine        TestCenter configuration
+ (.json, or native project  )   -->   TC-MigrateEngine.exe   -->   (.xml)
  (file .ixncfg / .cfg       )
 ```
 
@@ -35,8 +35,8 @@ your IxNetwork configuration         Config Converter             TestCenter con
 
 | File | Description |
 |---|---|
-| `TC-Config-Converter.exe` | The converter |
-| `Run_TC-Config-Converter.bat` | Launcher: prompts for the paths, accepts a dragged file, keeps the window open |
+| `TC-MigrateEngine.exe` | The converter |
+| `Run_TC-MigrateEngine.bat` | Launcher: prompts for the paths, accepts a dragged file, keeps the window open |
 
 Download both files from the latest [Release](../../releases) and keep them **in the same folder**.
 
@@ -74,8 +74,8 @@ Protocols in ATC 5.68 Version (18 total). The initial release covers these proto
 
 ### Quick start
 
-1. Download `TC-Config-Converter.exe` and `Run_TC-Config-Converter.bat` and keep them in the same folder.
-2. Double-click `Run_TC-Config-Converter.bat`, or drag your configuration file onto it.
+1. Download `TC-MigrateEngine.exe` and `Run_TC-MigrateEngine.bat` and keep them in the same folder.
+2. Double-click `Run_TC-MigrateEngine.bat`, or drag your configuration file onto it.
 3. If prompted, enter the path to your configuration (`.json`, `.ixncfg` or `.cfg`). Press Enter to
    have the output named automatically next to your source file.
 4. Wait for "Done". The first run takes 20–30 seconds longer than later ones, because TestCenter's
@@ -86,7 +86,7 @@ Protocols in ATC 5.68 Version (18 total). The initial release covers these proto
 Command-line use:
 
 ```
-TC-Config-Converter.exe <source> <out.xml>
+TC-MigrateEngine.exe <source> <out.xml>
 ```
 
 - `<source>` — your IxNetwork configuration (`.json`, `.ixncfg` or `.cfg`).
@@ -107,14 +107,14 @@ logs/run_log.txt            transcript of the run (include it when contacting su
 Compare the SHA-256 of the downloaded file with the value published in the release notes:
 
 ```
-certutil -hashfile TC-Config-Converter.exe SHA256
+certutil -hashfile TC-MigrateEngine.exe SHA256
 ```
 
 ### Troubleshooting
 
-- **The window closes immediately when I double-click the `.exe`.** Use `Run_TC-Config-Converter.bat`
+- **The window closes immediately when I double-click the `.exe`.** Use `Run_TC-MigrateEngine.bat`
   instead; it keeps the window open and prompts for the paths.
-- **"TestCenter not found" or a `StcPython` error.** TestCenter must be installed on this
+- **"TestCenter not found" or a Python API import error.** TestCenter must be installed on this
   machine.
 - **`.ixncfg` / `.cfg` input is rejected.** IxNetwork must be installed, and it must not already be
   running (it allows only one instance per machine).
