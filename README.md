@@ -57,7 +57,7 @@ Download both files from the latest [Release](../../releases) and keep them **in
 
 ### Supported protocols
 
-Protocols in ATC 5.68 Version (18 total). The initial release covers these protocols:
+The initial release supports 18 protocols:
 
 | Area | Protocols |
 |---|---|
