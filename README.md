@@ -27,8 +27,8 @@ your IxNetwork configuration       TestCenter MigrateEngine        TestCenter co
 
 - Converts ports, emulated devices, protocols and traffic in one step.
 - Accepts a native IxNetwork project file directly; no manual export needed.
-- Produces a `Conversion Summary.html` that lists every setting that was not converted or only
-  approximated, so you know exactly what to review.
+- Produces a `Conversion Summary.html` showing the conversion time and what was converted: object
+  counts, devices, stream blocks and protocol details.
 - Single executable; no Python installation required.
 
 ### Release contents
@@ -80,8 +80,8 @@ Protocols in ATC 5.68 Version (18 total). The initial release covers these proto
    have the output named automatically next to your source file.
 4. Wait for "Done". The first run takes 20–30 seconds longer than later ones, because TestCenter's
    automation server has to start up.
-5. Load the generated `.xml` in TestCenter, and open `Conversion Summary.html` to see anything that
-   needs manual attention.
+5. Load the generated `.xml` in TestCenter, and open `Conversion Summary.html` to see what was
+   converted.
 
 Command-line use:
 
@@ -98,7 +98,7 @@ Next to `<out.xml>` you get:
 
 ```
 out.xml                     the converted TestCenter configuration
-Conversion Summary.html     what was converted, and any settings that need manual attention
+Conversion Summary.html     what was converted: time, object counts, devices, stream blocks, protocols
 logs/run_log.txt            transcript of the run (include it when contacting support)
 ```
 
