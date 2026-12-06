@@ -78,7 +78,7 @@ The initial release supports 18 protocols:
 2. Double-click `Run_TC-MigrateEngine.bat`, or drag your configuration file onto it.
 3. If prompted, enter the path to your configuration (`.json`, `.ixncfg` or `.cfg`). Press Enter to
    have the output named automatically next to your source file.
-4. Wait for "Done". The first run takes 20–30 seconds longer than later ones, because TestCenter's
+4. Wait for "Done". Every run starts with a wait of about 15–45 seconds, because TestCenter's
    automation server has to start up.
 5. Load the generated `.xml` in TestCenter, and open `Conversion Summary.html` to see what was
    converted.
