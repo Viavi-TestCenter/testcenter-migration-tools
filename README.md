@@ -114,6 +114,13 @@ certutil -hashfile TC-MigrateEngine.exe SHA256
 
 - **The window closes immediately when I double-click the `.exe`.** Use `Run_TC-MigrateEngine.bat`
   instead; it keeps the window open and prompts for the paths.
+- **My browser says `TC-MigrateEngine.exe` isn't commonly downloaded (SmartScreen).** The file is new
+  and not yet widely downloaded. Choose **Keep** (in Edge: the "..." menu, then **Keep**; if asked
+  again, **Show more**, then **Keep anyway**). Compare the SHA-256 with the release notes if you want
+  to verify the file (see "Verify your download").
+- **The window closes, or a Python traceback appears, when I run the `.exe` with no arguments.** Give
+  it the source and the output: `TC-MigrateEngine.exe <source> <out.xml>`, or use
+  `Run_TC-MigrateEngine.bat`.
 - **`ModuleNotFoundError: No module named 'StcPython'`.** TestCenter must be installed on this
   machine.
 - **`.ixncfg` / `.cfg` input is rejected.** IxNetwork must be installed, and it must not already be
