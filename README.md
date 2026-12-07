@@ -94,20 +94,13 @@ TC-MigrateEngine.exe <source> <out.xml>
 
 ### Output
 
-Next to `<out.xml>` you get:
+Next to `<out.xml>` you get (when you use the launcher and leave the output blank, the XML is named
+`<source name>_out.xml`):
 
 ```
 out.xml                     the converted TestCenter configuration
 Conversion Summary.html     what was converted: time, object counts, devices, stream blocks, protocols
 logs/run_log.txt            transcript of the run (include it when contacting support)
-```
-
-### Verify your download
-
-Compare the SHA-256 of the downloaded file with the value published in the release notes:
-
-```
-certutil -hashfile TC-MigrateEngine.exe SHA256
 ```
 
 ### Troubleshooting
@@ -116,8 +109,7 @@ certutil -hashfile TC-MigrateEngine.exe SHA256
   instead; it keeps the window open and prompts for the paths.
 - **My browser says `TC-MigrateEngine.exe` isn't commonly downloaded (SmartScreen).** The file is new
   and not yet widely downloaded. Choose **Keep** (in Edge: the "..." menu, then **Keep**; if asked
-  again, **Show more**, then **Keep anyway**). Compare the SHA-256 with the release notes if you want
-  to verify the file (see "Verify your download").
+  again, **Show more**, then **Keep anyway**).
 - **The window closes, or a Python traceback appears, when I run the `.exe` with no arguments.** Give
   it the source and the output: `TC-MigrateEngine.exe <source> <out.xml>`, or use
   `Run_TC-MigrateEngine.bat`.
